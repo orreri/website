@@ -1,6 +1,7 @@
 .mainlogo {
   width: 200px;
   height: 200px;
+  color: var(--logo);
 }
 
 .header {
@@ -21,28 +22,25 @@ html {
   }
 }
 
-h1 {
-  font-family: "Spectral";
-  font-size: 60px;
-  font-weight: 200;
-}
-
-html[data-theme="light"] {
-  background-color: #fff;
-  color: #121416d8;
-}
-
-a[data-theme="light"] {
-  color: #543fd7;
+/* Light is the default so the page still looks right if JavaScript is off. */
+html {
+  --bg: #fff;
+  --text: #121416d8;
+  --link: #543fd7;
+  --logo: #000;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 html[data-theme="dark"] {
-  background-color: #212a2e;
-  color: #f7f8f8;
+  --bg: #212a2e;
+  --text: #f7f8f8;
+  --link: #828fff;
+  --logo: #f7f8f8;
 }
 
-a[data-theme="dark"] {
-  color: #828fff;
+a {
+  color: var(--link);
 }
 
 .switch {
@@ -86,8 +84,9 @@ input:checked + .slider {
   background-color: #828fff;
 }
 
-input:focus + .slider {
-  box-shadow: 0 0 1px #828fff;
+input:focus-visible + .slider {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 
 input:checked + .slider:before {
